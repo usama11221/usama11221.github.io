@@ -141,7 +141,28 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 @media(max-width:760px){.grid{grid-template-columns:1fr}.card.big{grid-column:auto}.pa{grid-template-columns:1fr}}
 </style>
 <section class="sec" id="work" style="background:var(--card)"><div class="wrap">
-<div class="head rv"><h2>Results, not just code</h2><p>Production systems I designed and shipped. Client and employer code is private, so each one is told as problem, approach and result.</p></div>
+<div class="head rv"><h2>Results, not just code</h2><p>Production systems I designed and shipped. Client and employer code is private, so each one is told as problem, approach and result. Tenantly is public: try it and read the code.</p></div>
+<style>
+.oss{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--ink);color:var(--bg);border-radius:28px;padding:clamp(26px,4vw,44px);margin-bottom:20px;position:relative;overflow:hidden}
+.oss::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(#b8f5d055,transparent 65%);right:-140px;bottom:-200px;pointer-events:none}
+.oss small{font-weight:700;font-size:13px;color:light-dark(#b8f5d0,#11241a)}
+.oss h3{font-size:clamp(28px,3.6vw,42px);margin:10px 0 12px}
+.oss p{margin:0 0 20px;opacity:.85}
+.oss .chips span{border-color:currentColor;opacity:.75}
+.oss .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;position:relative;z-index:1}
+.oss .acts .btn{border-color:currentColor}.oss .acts .btn.p{background:#b8f5d0;color:#0b0b0b;border-color:#b8f5d0}
+.oss ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;position:relative;z-index:1}
+.oss li{padding:12px 16px;border-radius:14px;background:light-dark(#ffffff12,#0b0b0b12);font-weight:500;display:flex;gap:10px}
+.oss li b{color:light-dark(#b8f5d0,#11241a)}
+@media(max-width:860px){.oss{grid-template-columns:1fr}}
+</style>
+<article class="oss rv" id="tenantly">
+<div><small>Open source · live demo</small><h3>Tenantly: multi-tenant AI SaaS starter</h3>
+<p>A public, production-style app you can try right now: organizations, four roles, strict tenant isolation and an AI assistant that answers only from each workspace's own documents.</p>
+<div class="chips"><span>Angular 20</span><span>NestJS 11</span><span>TypeORM</span><span>RBAC</span><span>Gemini / Groq</span><span>Jest e2e</span><span>CI/CD</span></div>
+<div class="acts"><a class="btn p mag" href="https://usama11221.github.io/tenantly/" target="_blank" rel="noopener">Try the live demo ↗</a><a class="btn mag" href="https://github.com/usama11221/tenantly" target="_blank" rel="noopener">View the code ↗</a></div></div>
+<ul><li><b>✓</b>One-click demo logins for every role</li><li><b>✓</b>Tenant isolation proven by end-to-end tests</li><li><b>✓</b>AI answers with sources, plus usage quotas</li><li><b>✓</b>Audit log, Swagger docs, GitHub Actions</li></ul>
+</article>
 <div class="grid" id="cards"></div>
 </div></section>
 <style>#work .card{background:var(--bg)}#work .card.big{background:var(--field)}</style>
@@ -608,9 +629,10 @@ const KB=[
 [/contact|email|mail|whatsapp|phone|call|reach|talk|meet/,'Email <b>usamaijazksr@gmail.com</b> or WhatsApp <b>+92 323 4801669</b>. You can also use the <a href="#contact">form</a>.'],
 [/degree|education|university|study|studied/,'He has a BSc in Computer Science from The University of Lahore (2016–2020).'],
 [/test|quality|coverage|review|clean/,'Quality is built in: typed code, high test coverage (85% standard, 90% at Boon), code review and static analysis.'],
+[/open ?source|github|repo|code sample|demo|tenantly|portfolio project/,'Try <b>Tenantly</b>, his open-source multi-tenant AI SaaS (Angular + NestJS): <a href="https://usama11221.github.io/tenantly/" target="_blank" rel="noopener">live demo</a> · <a href="https://github.com/usama11221/tenantly" target="_blank" rel="noopener">source code</a>'],
 [/blog|article|write|writing/,'He writes about AI agents in production. <a href="#writing">Read the articles</a>']
 ];
-const QS=['What are your rates?','Are you available?','What AI work have you done?','Can you build a mobile app?','How do I contact you?'];
+const QS=['What are your rates?','Are you available?','Can I see your code?','What AI work have you done?','Can you build a mobile app?','How do I contact you?'];
 const am=$('askM'),askEl=$('ask');let greeted=false;
 const add=(h,who)=>{const d=document.createElement('div');d.className='m '+who;d.innerHTML=h;am.appendChild(d);am.scrollTop=am.scrollHeight;return d};
 const answer=q=>{const s=q.toLowerCase();for(const [re,a] of KB)if(re.test(s))return a;return 'Good question! I don\'t have a pre-written answer for that one. Message Usama directly at <b>usamaijazksr@gmail.com</b> or use the <a href="#contact">contact form</a>.'};
@@ -653,6 +675,7 @@ experience:()=>`2024–now   PosiWise      Senior Full Stack &amp; AI Engineer
 projects:()=>`<span class="g">agents</span>  Multi-agent AI governance framework  (60+ skills, 13 MCP servers)
 <span class="g">pay</span>     PCI-compliant Braintree subscriptions
 <span class="g">pkg</span>     Shared package ecosystem (~30 packages)
+<span class="y">oss</span>     Tenantly, open source: <a href="https://usama11221.github.io/tenantly/" target="_blank" rel="noopener">live demo</a> · <a href="https://github.com/usama11221/tenantly" target="_blank" rel="noopener">code</a>
 Type <span class="g">open agents</span> to watch one animate.`,
 rates:()=>'<span class="y">$20–35 / hour</span> depending on complexity, stack and timeline. Estimate before any work starts.',
 contact:()=>`email     usamaijazksr@gmail.com
