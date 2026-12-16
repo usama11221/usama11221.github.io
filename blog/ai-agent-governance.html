@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Governing a team of AI coding agents — Usama Ijaz</title>
+<meta name="claude:search" content="An article on governing AI coding agents in production. Readers learn how deterministic skill routing, risk classification, runtime hooks and shared memory make multi-agent engineering safe. Long-form blog post on a black-and-white page with mint accents. Also known as AI agent orchestration or LLM governance.">
+<meta name="description" content="Lessons from orchestrating Claude, Codex and Cline across 15+ microservices: deterministic routing, risk classification, runtime hooks and shared memory.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Governing a team of AI coding agents">
+<meta property="og:description" content="Lessons from orchestrating Claude, Codex and Cline across 15+ microservices: deterministic routing, risk classification, runtime hooks and shared memory.">
+<meta property="og:image" content="https://usama11221.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://usama11221.github.io/blog/ai-agent-governance.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23b8f5d0'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%230b0b0b'%3EUI%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f2f2f2);--mute:light-dark(#5b5b5b,#a3a3a3);--field:light-dark(#b8f5d0,#11241a);--fink:light-dark(#0b0b0b,#b8f5d0);--line:light-dark(#e6e6e6,#232323);--card:light-dark(#f6f6f6,#141414);--go:#2bb673}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;letter-spacing:-.02em;margin:0}
+a{color:inherit}a:focus-visible{outline:3px solid var(--go);outline-offset:3px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav div{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font:700 19px "Space Grotesk",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:8px;background:#b8f5d0;color:#0b0b0b;display:grid;place-items:center;font-style:normal;font-size:14px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;background:var(--ink);color:var(--bg);font-size:15px}
+#prog{position:fixed;top:64px;left:0;height:3px;background:var(--go);width:0;z-index:6}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div><a class="logo" href="../index.html"><i>UI</i>Usama Ijaz</a><a class="btn" href="../index.html#contact">Work with me</a></div></nav>
+<div id="prog"></div>
+<style>
+.hero{background:var(--card);padding:clamp(56px,8vw,96px) 0 clamp(40px,6vw,64px)}
+.hero>div,article{max-width:760px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.meta{font-size:14px;font-weight:600;color:var(--mute);margin-bottom:16px}.meta b{color:var(--go)}
+.hero h1{font-size:clamp(36px,6vw,60px);margin-bottom:18px}
+.hero p{font-size:20px;color:var(--mute);margin:0}
+article{padding-top:48px}
+article h2{font-size:clamp(26px,3.4vw,34px);margin:48px 0 14px}
+article p{margin:0 0 18px}
+article ul{padding-left:22px;margin:0 0 18px}article li{margin-bottom:8px}
+article strong{font-weight:600}
+.key{background:var(--field);color:var(--fink);border-radius:20px;padding:24px 26px;margin:32px 0;font-size:18px;font-weight:500}
+.flow{display:grid;gap:8px;margin:28px 0}
+.flow div{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:14px;padding:14px 18px;font-weight:500}
+.flow div b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--go);color:#0b0b0b;display:grid;place-items:center;font-size:14px}
+</style>
+<header class="hero"><div><div class="meta"><b>AI engineering</b> · Dec 2026 · 8 min read · by Usama Ijaz</div><h1>Governing a team of AI coding agents</h1><p>What I learned orchestrating Claude, Codex and Cline across 15+ microservices, and the guardrails that make AI agents safe to use on real code.</p></div></header>
+<article>
+
+<div class="key">The short version: AI coding agents become trustworthy when the path a task takes is predictable, the risk is judged before anyone acts, and every single tool call passes through guards you control.</div>
+
+<p>At PosiWise I architected a governance framework that lets three LLM coding agents (Claude, Codex and Cline) work across more than fifteen microservices. The goal was never "let the AI write code". It was "let the AI do real engineering work, in real repositories, without anyone losing sleep". These are the ideas that made it work.</p>
+
+<h2>1. Route deterministically, not creatively</h2>
+<p>The first instinct with agents is to give them a big prompt and let them figure out what to do. That works in a demo and falls apart in a codebase. The same ticket should not take a different path on Tuesday than it did on Monday.</p>
+<p>So the framework starts with a <strong>skill router</strong>. There are more than sixty skills, each with clear triggers: fix a failing Ruby test, review a merge request, run a visual QA pass, audit a service for security issues, take a ticket all the way to a merge request. A request is matched to a skill by its triggers, and the skill defines the steps, the tools allowed and what "done" means.</p>
+<p>Deterministic routing gives you something you rarely get with AI: you can reason about what will happen before it happens, and you can improve one skill without destabilising the rest.</p>
+
+<h2>2. Classify risk before anyone acts</h2>
+<p>Not all work is equal. Renaming a variable in a component and changing how a service checks permissions should not go through the same gate.</p>
+<p>Every task is classified by risk before an agent touches it. Work that touches security, multi-tenant isolation, payments or data gets stricter rules and more human review. Low-risk work can move quickly. This one step removes most of the fear people have about letting agents near production code.</p>
+
+<div class="flow">
+<div><b>1</b>Request arrives and is matched to a skill</div>
+<div><b>2</b>Risk is classified before any change</div>
+<div><b>3</b>An agent picks it up with shared rules and memory</div>
+<div><b>4</b>Every tool call passes runtime hooks</div>
+<div><b>5</b>Output lands as a reviewable merge request</div>
+</div>
+
+<h2>3. Guard every tool call, not just the happy path</h2>
+<p>Rules written in a prompt are suggestions. Rules enforced in code are guarantees. The framework wraps agent tool calls in <strong>runtime hooks</strong>: guards that run on every shell command and every file write.</p>
+<ul>
+<li><strong>Rebase required</strong> before work continues on a branch, so agents never build on stale code.</li>
+<li><strong>Protected branches blocked</strong>, so no agent can push straight to main.</li>
+<li><strong>Credential detection</strong> on writes, so secrets never end up in a commit.</li>
+<li><strong>File-size validation</strong> after each write, so files stay reviewable.</li>
+</ul>
+<p>Because the hooks run outside the model, it does not matter how a prompt is phrased or which agent is working. The guard always runs.</p>
+
+<h2>4. Write the rules down, then enforce them</h2>
+<p>Behind the hooks sit more than sixty codified governance rules covering security (three-layer RBAC, multi-tenant isolation), code quality (a 200-line limit per file, 85% test coverage), git workflow, UI quality and AI safety gates. They are the same standards a good senior engineer would hold a junior to, written precisely enough that a machine can check them.</p>
+<p>A useful side effect: humans benefit from the written rules just as much as agents do. Onboarding gets easier when "how we do things here" is explicit.</p>
+
+<h2>5. Give agents the same memory</h2>
+<p>Running several agents raises a practical problem: if Claude starts a task and Codex continues it, does Codex know what Claude knew? The framework keeps <strong>memory parity</strong> across agents: the same rules, the same project context and the same record of decisions. That lets you use each agent where it is strongest without losing context at the handover.</p>
+
+<h2>6. Connect agents to real systems carefully</h2>
+<p>Agents become far more useful when they can read the same signals engineers read. The framework integrates thirteen MCP servers, including GitLab, Sentry, Kubernetes, SonarQube, New Relic, AWS, Cloudflare and Playwright. That access goes through the same guards and risk classes as everything else. I wrote more about this in <a href="mcp-in-practice.html">MCP servers in practice</a>.</p>
+
+<h2>What I would tell a team starting out</h2>
+<ul>
+<li>Start with two or three well-defined skills, not a general-purpose agent.</li>
+<li>Put guards in code from day one, and make them run on every call.</li>
+<li>Classify risk explicitly, and let low-risk work move fast.</li>
+<li>Make the output a merge request a human can review, every time.</li>
+<li>Write your engineering standards down. Agents will follow them, and so will your team.</li>
+</ul>
+<p>Done this way, agents stop being a risky experiment and become a reliable part of the delivery pipeline, from ticket to merge.</p>
+
+</article>
+
+<style>
+.end{background:var(--field);color:var(--fink);padding:clamp(56px,8vw,96px) 0;margin-top:80px}
+.end div{max-width:760px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.end h2{font-size:clamp(30px,4.5vw,46px);margin-bottom:12px}.end p{margin:0 0 24px;opacity:.85}
+.end .btn{background:#0b0b0b;color:#b8f5d0}
+footer{padding:26px clamp(16px,4vw,40px);font-size:14px;color:var(--mute);max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<section class="end"><div><h2>Building something with AI agents?</h2><p>I help teams ship AI features and agent tooling that are fast and safe. $20–35/hour, estimate before any work starts.</p><a class="btn" href="../index.html#contact">Start a project →</a></div></section>
+<footer><span>© 2026 Usama Ijaz</span><a href="index.html">All articles</a></footer>
+<script>{const p=document.getElementById('prog');if(p)addEventListener('scroll',()=>{const h=document.documentElement;p.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true})}</script>
+</body>
+</html>

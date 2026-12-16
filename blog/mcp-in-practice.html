@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCP servers in practice — Usama Ijaz</title>
+<meta name="claude:search" content="An article on using Model Context Protocol servers with AI agents in production. Readers learn principles for least privilege, guarded tool calls, credentials and auditability, plus a rollout plan. Long-form blog post on a black-and-white page with mint accents. Also known as MCP integration guide.">
+<meta name="description" content="How to give AI agents real access to GitLab, Sentry, Kubernetes and more with least privilege, guards and audit trails.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MCP servers in practice">
+<meta property="og:description" content="How to give AI agents real access to GitLab, Sentry, Kubernetes and more with least privilege, guards and audit trails.">
+<meta property="og:image" content="https://usama11221.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://usama11221.github.io/blog/mcp-in-practice.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23b8f5d0'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%230b0b0b'%3EUI%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f2f2f2);--mute:light-dark(#5b5b5b,#a3a3a3);--field:light-dark(#b8f5d0,#11241a);--fink:light-dark(#0b0b0b,#b8f5d0);--line:light-dark(#e6e6e6,#232323);--card:light-dark(#f6f6f6,#141414);--go:#2bb673}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;letter-spacing:-.02em;margin:0}
+a{color:inherit}a:focus-visible{outline:3px solid var(--go);outline-offset:3px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav div{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font:700 19px "Space Grotesk",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:8px;background:#b8f5d0;color:#0b0b0b;display:grid;place-items:center;font-style:normal;font-size:14px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;background:var(--ink);color:var(--bg);font-size:15px}
+#prog{position:fixed;top:64px;left:0;height:3px;background:var(--go);width:0;z-index:6}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div><a class="logo" href="../index.html"><i>UI</i>Usama Ijaz</a><a class="btn" href="../index.html#contact">Work with me</a></div></nav>
+<div id="prog"></div>
+<style>
+.hero{background:var(--card);padding:clamp(56px,8vw,96px) 0 clamp(40px,6vw,64px)}
+.hero>div,article{max-width:760px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.meta{font-size:14px;font-weight:600;color:var(--mute);margin-bottom:16px}.meta b{color:var(--go)}
+.hero h1{font-size:clamp(36px,6vw,60px);margin-bottom:18px}
+.hero p{font-size:20px;color:var(--mute);margin:0}
+article{padding-top:48px}
+article h2{font-size:clamp(26px,3.4vw,34px);margin:48px 0 14px}
+article p{margin:0 0 18px}
+article ul{padding-left:22px;margin:0 0 18px}article li{margin-bottom:8px}
+article strong{font-weight:600}
+.key{background:var(--field);color:var(--fink);border-radius:20px;padding:24px 26px;margin:32px 0;font-size:18px;font-weight:500}
+.flow{display:grid;gap:8px;margin:28px 0}
+.flow div{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:14px;padding:14px 18px;font-weight:500}
+.flow div b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--go);color:#0b0b0b;display:grid;place-items:center;font-size:14px}
+</style>
+<header class="hero"><div><div class="meta"><b>MCP</b> · Dec 2026 · 7 min read · by Usama Ijaz</div><h1>MCP servers in practice</h1><p>How to give AI agents real access to GitLab, Sentry, Kubernetes and more without handing them the keys to production.</p></div></header>
+<article>
+
+<div class="key">MCP lets AI agents use the same tools your engineers use. The value is huge, and so is the blast radius, so treat every MCP server like a new teammate with very specific permissions.</div>
+
+<p>The Model Context Protocol (MCP) is a standard way to connect AI models to tools and data. Instead of writing a custom integration for every agent and every system, you run an MCP server for a system (GitLab, say) and any MCP-capable agent can use it.</p>
+<p>In the agent framework I built at PosiWise, thirteen MCP servers give agents real operational context: GitLab, Sentry, Kubernetes, SonarQube, New Relic, AWS, Cloudflare, Playwright and more. Here is how I think about doing that well.</p>
+
+<h2>Why MCP changes what agents can do</h2>
+<p>An agent that can only read and write files is a fast typist. An agent that can also read a Sentry error, check the matching logs, look at the failing pipeline in GitLab and run a Playwright check is closer to an engineer. It can connect the symptom to the cause and propose a fix with evidence.</p>
+<div class="flow">
+<div><b>1</b>Sentry: an error spikes in one service</div>
+<div><b>2</b>Observability: the agent reads the related traces and logs</div>
+<div><b>3</b>GitLab: it finds the recent change and opens a fix branch</div>
+<div><b>4</b>Playwright: it verifies the fix in the browser</div>
+<div><b>5</b>A merge request goes up for human review</div>
+</div>
+
+<h2>Principle 1: least privilege, per server</h2>
+<p>The easiest mistake is to give an MCP server a token with the same rights as a senior engineer. Start read-only. Add write actions one at a time, only where a skill genuinely needs them, and scope tokens to the projects or namespaces involved. An agent that only needs to read Kubernetes pod status should not be able to delete a deployment.</p>
+
+<h2>Principle 2: route MCP access through your guards</h2>
+<p>MCP calls are tool calls, so they should pass through the same runtime hooks and risk classes as everything else. If your framework blocks pushes to protected branches, that rule must hold whether the agent uses git directly or a GitLab MCP server. One consistent gate is much easier to trust than several partial ones.</p>
+
+<h2>Principle 3: separate looking from touching</h2>
+<p>I group MCP capabilities into two kinds: <strong>observe</strong> (read errors, metrics, logs, quality reports) and <strong>act</strong> (open merge requests, run jobs, change configuration). Observe actions can be generous: they make agents smarter at little risk. Act actions get the risk classification treatment, and the riskiest ones always end in human review rather than an automatic change.</p>
+
+<h2>Principle 4: keep credentials out of the conversation</h2>
+<p>Secrets belong in the MCP server's configuration, never in prompts, files or chat history. Pair that with credential detection on every write, so that even if a token appears somewhere it should not, it never reaches a commit.</p>
+
+<h2>Principle 5: make it observable</h2>
+<p>When an agent takes an action, you should be able to answer three questions later: which skill ran, which tools it called, and what changed. Logging MCP calls alongside the skill and the risk class turns "the AI did something" into an audit trail you can review like any other change.</p>
+
+<h2>A practical rollout</h2>
+<ul>
+<li><strong>Week 1:</strong> one read-only server (error tracking or code quality) and one skill that uses it.</li>
+<li><strong>Week 2:</strong> add your git host with read access plus "open a merge request" as the only write.</li>
+<li><strong>Week 3:</strong> add observability and browser testing so agents can verify their own fixes.</li>
+<li><strong>Then:</strong> expand one server at a time, each behind the same guards.</li>
+</ul>
+<p>MCP is the difference between an AI that suggests code and an AI that helps run engineering. Build the access as carefully as you would for a new hire, and it will pay off quickly.</p>
+<p>For the bigger picture of how routing, risk and guards fit together, read <a href="ai-agent-governance.html">Governing a team of AI coding agents</a>.</p>
+
+</article>
+
+<style>
+.end{background:var(--field);color:var(--fink);padding:clamp(56px,8vw,96px) 0;margin-top:80px}
+.end div{max-width:760px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.end h2{font-size:clamp(30px,4.5vw,46px);margin-bottom:12px}.end p{margin:0 0 24px;opacity:.85}
+.end .btn{background:#0b0b0b;color:#b8f5d0}
+footer{padding:26px clamp(16px,4vw,40px);font-size:14px;color:var(--mute);max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<section class="end"><div><h2>Building something with AI agents?</h2><p>I help teams ship AI features and agent tooling that are fast and safe. $20–35/hour, estimate before any work starts.</p><a class="btn" href="../index.html#contact">Start a project →</a></div></section>
+<footer><span>© 2026 Usama Ijaz</span><a href="index.html">All articles</a></footer>
+<script>{const p=document.getElementById('prog');if(p)addEventListener('scroll',()=>{const h=document.documentElement;p.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true})}</script>
+</body>
+</html>
