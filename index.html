@@ -57,7 +57,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 <div id="intro" aria-hidden="true"><b>Usama Ijaz</b></div>
 <div class="cur" id="cur" aria-hidden="true"></div>
 <nav><div class="wrap"><a class="logo" href="#top"><i>UI</i>Usama Ijaz</a>
-<div class="links"><a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#journey">Journey</a><a href="#contact">Contact</a></div>
+<div class="links"><a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#journey">Journey</a><a href="#writing">Writing</a><a href="#contact">Contact</a></div>
 <a class="btn p mag" href="#contact" style="min-height:42px">Start a project</a></div><div id="prog"></div></nav>
 
 <style>
@@ -230,8 +230,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .way:hover{transform:translateX(6px)}
 .way small{display:block;font-size:13px;opacity:.7}.way strong{font-size:16px;overflow-wrap:anywhere}
 .way button{flex:none;border:2px solid currentColor;background:none;color:inherit;border-radius:999px;padding:8px 14px;font:600 14px Inter,sans-serif;cursor:pointer;min-height:40px}
-form{background:light-dark(#fff,#0b0b0b);color:var(--ink);border-radius:24px;padding:clamp(22px,3vw,34px);display:grid;gap:16px;box-shadow:0 30px 60px -30px #0b0b0b55}
-form h3{font-size:26px}
+#f{background:light-dark(#fff,#0b0b0b);color:var(--ink);border-radius:24px;padding:clamp(22px,3vw,34px);display:grid;gap:16px;box-shadow:0 30px 60px -30px #0b0b0b55}
+#f h3{font-size:26px}
 .f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 label{display:grid;gap:6px;font-size:14px;font-weight:600}
 input,select,textarea{font:16px Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;width:100%}
@@ -263,6 +263,117 @@ textarea{min-height:120px;resize:vertical}
 </div></section>
 
 <style>
+.wr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.post{display:block;text-decoration:none;background:var(--card);border-radius:24px;padding:30px;transition:transform .3s,background .3s}
+.post:hover{transform:translateY(-4px);background:var(--field);color:var(--fink)}
+.post small{font-size:13px;font-weight:600;opacity:.65}.post h3{font-size:clamp(22px,2.4vw,28px);margin:10px 0}.post p{margin:0;opacity:.8}
+.post b{display:inline-block;margin-top:16px;font-weight:600}
+@media(max-width:760px){.wr{grid-template-columns:1fr}}
+.dd{margin-top:20px;position:relative;font:600 15px Inter,sans-serif;border:2px solid currentColor;background:none;color:inherit;border-radius:999px;padding:0 18px;min-height:44px;cursor:pointer;transition:background .25s,color .25s}
+.dd:hover{background:var(--ink);color:var(--bg)}.card.big .dd:hover{background:#0b0b0b;color:#b8f5d0}
+</style>
+<section class="sec" id="writing" style="padding-top:0"><div class="wrap">
+<div class="head rv"><h2>Writing</h2><p>Notes from building AI agent systems in production.</p></div>
+<div class="wr" id="posts"></div>
+</div></section>
+
+<style>
+#cs{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;display:none;opacity:0;transition:opacity .35s}
+#cs.open{display:block}#cs.show{opacity:1}
+.csh{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.csh .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.csh button{min-height:44px}
+.csb{padding:48px 0 80px}
+.csb .kick{font-size:14px;font-weight:600;color:var(--mute)}
+.csb h2{font-size:clamp(34px,5.5vw,64px);margin:10px 0 18px;max-width:900px}
+.csb .sum{font-size:18px;color:var(--mute);max-width:760px;margin:0 0 36px}
+.stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.dia{background:var(--field);border-radius:24px;position:relative;min-height:420px;overflow:hidden}
+.dia svg{display:block;width:100%;height:100%;position:absolute;inset:0}
+.side{background:var(--card);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.sn{font-size:13px;font-weight:700;color:var(--go)}
+.side h3{font-size:clamp(22px,2.4vw,28px)}
+.side p{margin:0;color:var(--mute);min-height:6em}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--go);transition:width .5s}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.ctl button{min-height:44px;padding:0 16px}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.list li{font-size:14px;padding:8px 12px;border-radius:10px;cursor:pointer;color:var(--mute);transition:background .2s,color .2s}
+.list li.on{background:var(--field);color:var(--fink);font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
+.facts div{border-top:2px solid var(--ink);padding-top:14px}.facts h3{font-size:18px;margin-bottom:6px}.facts p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:900px){.stage{grid-template-columns:1fr}.dia{min-height:360px}.facts{grid-template-columns:1fr}}
+</style>
+<div id="cs" role="dialog" aria-modal="true" aria-labelledby="csT">
+<div class="csh"><div class="wrap"><a class="logo" href="#work" id="csX1"><i>UI</i>Case study</a><button class="btn" id="csX" type="button">Close ✕</button></div></div>
+<div class="csb"><div class="wrap">
+<div class="kick" id="csK"></div><h2 id="csT"></h2><p class="sum" id="csS"></p>
+<div class="stage"><div class="dia"><svg id="csD" role="img" aria-label="Animated architecture diagram"></svg></div>
+<div class="side"><div class="sn" id="csN"></div><div class="bar"><i id="csB"></i></div><h3 id="csH"></h3><p id="csP"></p>
+<ul class="list" id="csL"></ul>
+<div class="ctl"><button class="btn" id="csPrev" type="button">← Back</button><button class="btn p" id="csPlay" type="button">Pause</button><button class="btn" id="csNext" type="button">Next →</button></div></div></div>
+<div class="facts" id="csF"></div>
+<div style="margin-top:48px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn p" href="#contact" id="csGo">Build something like this with me →</a></div>
+</div></div></div>
+
+<style>
+#ask{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+#askB{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 20px 0 8px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font:600 15px Inter,sans-serif;cursor:pointer;box-shadow:0 14px 40px -14px #0b0b0b88;transition:transform .25s}
+#askB:hover{transform:translateY(-2px)}
+#askB i{width:38px;height:38px;border-radius:50%;background:#b8f5d0;color:#0b0b0b;display:grid;place-items:center;font:700 14px "Space Grotesk",sans-serif;font-style:normal}
+#askP{width:min(380px,calc(100vw - 36px));height:min(540px,calc(100svh - 110px));background:var(--bg);border:1px solid var(--line);border-radius:24px;box-shadow:0 30px 80px -30px #0b0b0b99;display:none;flex-direction:column;overflow:hidden;transform-origin:bottom right;animation:popin .3s cubic-bezier(.2,.7,.2,1)}
+#ask.open #askP{display:flex}
+@keyframes popin{from{opacity:0;transform:scale(.9) translateY(10px)}}
+.ah{background:var(--field);color:var(--fink);padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ah b{font:700 17px "Space Grotesk",sans-serif;display:block}.ah small{font-size:12px;opacity:.75}
+.ah button{border:0;background:none;color:inherit;font-size:20px;cursor:pointer;min-width:44px;min-height:44px}
+#askM{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:86%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.5;animation:popin .25s}
+.m.u{align-self:flex-end;background:var(--ink);color:var(--bg);border-bottom-right-radius:4px}
+.m.b{align-self:flex-start;background:var(--card);border-bottom-left-radius:4px}
+.m.b a{font-weight:600}
+.typing{display:inline-flex;gap:4px}.typing i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:bl 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.2}}
+#askQ{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+#askQ button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:500 13px Inter,sans-serif;cursor:pointer;min-height:36px}
+#askF{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+#askF input{flex:1;min-height:44px}
+#askF button{min-height:44px;padding:0 16px}
+.anote{font-size:11px;color:var(--mute);text-align:center;padding:0 12px 10px}
+</style>
+<div id="ask">
+<div id="askP" role="dialog" aria-label="Ask about Usama">
+<div class="ah"><span><b>Ask about Usama</b><small>Instant answers to common questions</small></span><button type="button" id="askX" aria-label="Close">✕</button></div>
+<div id="askM" aria-live="polite"></div>
+<div id="askQ"></div>
+<form id="askF"><input id="askI" placeholder="Ask about skills, rates, availability…" autocomplete="off" aria-label="Your question"><button class="btn p" type="submit">Ask</button></form>
+<div class="anote">Pre-written answers from Usama, not a live AI. For anything else, use the contact form.</div>
+</div>
+<button id="askB" type="button" aria-expanded="false"><i>UI</i>Ask me anything</button>
+</div>
+
+<style>
+#term{position:fixed;inset:0;z-index:80;background:#0b0b0bee;backdrop-filter:blur(6px);display:none;place-items:center;padding:16px}
+#term.open{display:grid}
+.tw{width:min(860px,100%);height:min(560px,calc(100svh - 32px));background:#0d1410;border:1px solid #2bb67355;border-radius:16px;box-shadow:0 40px 120px -20px #2bb67344;display:flex;flex-direction:column;overflow:hidden;animation:popin .3s}
+.tt{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#111a15;border-bottom:1px solid #1f2d25;color:#8fbfa3;font:500 13px Inter,sans-serif}
+.tt i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.tt i+i{background:#febc2e}.tt i+i+i{background:#28c840}
+.tt span{margin-left:8px}.tt button{margin-left:auto;border:0;background:none;color:#8fbfa3;cursor:pointer;font-size:18px;min-width:44px;min-height:36px}
+#tO{flex:1;overflow-y:auto;padding:16px 18px;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#d6f5e3;white-space:pre-wrap;overflow-wrap:anywhere}
+#tO .g{color:#b8f5d0}#tO .d{color:#6f8f7c}#tO .y{color:#2bb673;font-weight:700}#tO a{color:#b8f5d0}
+.tl2{display:flex;align-items:center;gap:8px;padding:10px 18px 16px;font:14px ui-monospace,Menlo,Consolas,monospace;color:#2bb673}
+#tI{flex:1;background:none;border:0;color:#d6f5e3;font:16px ui-monospace,Menlo,Consolas,monospace;outline:none;min-height:36px;padding:0}
+.thint{position:fixed;left:18px;bottom:18px;z-index:40;font:500 12px Inter,sans-serif;color:var(--mute);background:var(--card);padding:8px 12px;border-radius:999px;border:1px solid var(--line);cursor:pointer;min-height:36px}
+@media(pointer:coarse){.thint{display:none}}
+</style>
+<div id="term" role="dialog" aria-modal="true" aria-label="Developer terminal">
+<div class="tw"><div class="tt"><i></i><i></i><i></i><span>usama@portfolio: ~</span><button type="button" id="tX" aria-label="Close terminal">✕</button></div>
+<div id="tO"></div>
+<form class="tl2" id="tF"><span>➜ ~</span><input id="tI" autocomplete="off" spellcheck="false" aria-label="Terminal command"></form></div>
+</div>
+<button class="thint" id="tHint" type="button">Developer? Press ~ for terminal</button>
+
+<style>
 footer{padding:28px 0;font-size:14px;color:var(--mute)}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
 <footer><div class="wrap"><span>© 2026 Usama Ijaz · Built by hand, no templates</span><span>BSc Computer Science, The University of Lahore</span></div></footer>
@@ -282,10 +393,10 @@ const svc=[
 ['Scale & rescue','For codebases that grew fast and now slow you down.',['Performance and rendering audits','Test coverage and CI/CD pipelines','Shared component libraries and packages','Docker, Kubernetes and AWS/GCP setup']]
 ];
 const cards=[
-{big:1,k:'PosiWise · AI engineering',t:'Multi-agent AI governance framework',p:'Three LLM coding agents (Claude, Codex, Cline) across 15+ microservices risked drift, unsafe git operations and leaked secrets.',a:'Deterministic skill routing, risk classification, shared memory and runtime hooks on every agent tool call, wired to 13 MCP servers.',r:'60+ AI skills now run ticket to merge under 60+ codified rules: rebase checks, protected branches, credential detection, 85% coverage.',c:['Claude','Codex','Cline','MCP','GitLab','Sentry','Kubernetes','SonarQube','Playwright']},
-{k:'PosiWise · Payments',t:'PCI-compliant subscriptions',p:'A multi-tenant SaaS needed recurring billing without taking on card-data risk.',a:'Braintree flow with per-tenant client tokens, browser-side nonces and server-side vaulting, wired into three-layer RBAC.',r:'Raw card data never touches the app servers.',c:['Angular','Ionic','Braintree','RBAC']},
+{big:1,d:'agents',k:'PosiWise · AI engineering',t:'Multi-agent AI governance framework',p:'Three LLM coding agents (Claude, Codex, Cline) across 15+ microservices risked drift, unsafe git operations and leaked secrets.',a:'Deterministic skill routing, risk classification, shared memory and runtime hooks on every agent tool call, wired to 13 MCP servers.',r:'60+ AI skills now run ticket to merge under 60+ codified rules: rebase checks, protected branches, credential detection, 85% coverage.',c:['Claude','Codex','Cline','MCP','GitLab','Sentry','Kubernetes','SonarQube','Playwright']},
+{d:'pay',k:'PosiWise · Payments',t:'PCI-compliant subscriptions',p:'A multi-tenant SaaS needed recurring billing without taking on card-data risk.',a:'Braintree flow with per-tenant client tokens, browser-side nonces and server-side vaulting, wired into three-layer RBAC.',r:'Raw card data never touches the app servers.',c:['Angular','Ionic','Braintree','RBAC']},
 {k:'Use Motionn · Manufacturing',t:'Production QA & tracking tool',p:'Waste and slow production runs with no clear view of quality.',a:'Built a QA and production tracking tool and helped migrate the stack from Java to React Native.',r:'60% less product wastage and 20% faster production.',c:['React Native','Node.js','Full stack']},
-{k:'PosiWise · Platform',t:'Shared package ecosystem',p:'Many teams and repos duplicating code and drifting out of sync.',a:'About 30 versioned internal packages plus contracts that auto-bump npm, Ruby and Python dependencies across repos.',r:'Consistent, versioned code sharing with no version drift.',c:['TypeScript','npm','Ruby','Python']},
+{d:'pkg',k:'PosiWise · Platform',t:'Shared package ecosystem',p:'Many teams and repos duplicating code and drifting out of sync.',a:'About 30 versioned internal packages plus contracts that auto-bump npm, Ruby and Python dependencies across repos.',r:'Consistent, versioned code sharing with no version drift.',c:['TypeScript','npm','Ruby','Python']},
 {k:'Boon · Mobile',t:'React Native app redesign',p:'A mobile app that needed a modern stack and more confidence in releases.',a:'Rebuilt the frontend in React Native, TypeScript and GraphQL after leading the stack evaluation.',r:'90% test coverage across unit and integration tests.',c:['React Native','TypeScript','GraphQL']}
 ];
 const steps=[['Discover','Day 1–3','A short call and a written brief: goals, users, risks, scope and an honest estimate.'],['Plan','Week 1','Architecture, milestones and a clickable or technical prototype before heavy building starts.'],['Build','Weekly sprints','Working software every week, with a demo, a changelog and tests you can see.'],['Launch & grow','Ongoing','Deploy, monitor and hand over cleanly, or keep me on to iterate and scale.']];
@@ -305,7 +416,7 @@ const needs=['AI agents / LLM features','SaaS web app','Mobile app','Fix or scal
 /* render */
 $('stats').innerHTML=stats.map(([n,s,l])=>`<div class="st rv"><b data-n="${n}" data-s="${s}">0${s}</b><span>${l}</span></div>`).join('');
 $('svc').innerHTML=svc.map(([h,p,l])=>`<div class="sv"><h3>${h}</h3><p>${p}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
-$('cards').innerHTML=cards.map(c=>`<article class="card rv${c.big?' big':''}"><div class="glow"></div><div class="kick">${esc(c.k)}</div><h3>${esc(c.t)}</h3><div class="pa"><div><small>Problem</small><p>${esc(c.p)}</p></div><div><small>Approach</small><p>${esc(c.a)}</p></div><div class="res"><small>Result</small><p>${esc(c.r)}</p></div></div><div class="chips">${c.c.map(x=>`<span>${esc(x)}</span>`).join('')}</div></article>`).join('');
+$('cards').innerHTML=cards.map(c=>`<article class="card rv${c.big?' big':''}"><div class="glow"></div><div class="kick">${esc(c.k)}</div><h3>${esc(c.t)}</h3><div class="pa"><div><small>Problem</small><p>${esc(c.p)}</p></div><div><small>Approach</small><p>${esc(c.a)}</p></div><div class="res"><small>Result</small><p>${esc(c.r)}</p></div></div><div class="chips">${c.c.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${c.d?`<button class="dd" type="button" data-case="${c.d}">Watch how it works →</button>`:''}</article>`).join('');
 $('steps').innerHTML=steps.map(([h,d,p])=>`<div class="sp"><h3>${h}</h3><div class="du">${d}</div><p>${p}</p></div>`).join('');
 $('why').innerHTML=why.map(([h,p])=>`<div class="rv"><h3>${h}</h3><p>${p}</p></div>`).join('');
 $('jobs').innerHTML=jobs.map(([c,d,r,p])=>`<div class="job rv"><div class="t"><h3>${c}</h3><span class="d">${d}</span></div><div class="r">${r}</div><p>${p}</p></div>`).join('');
@@ -322,7 +433,7 @@ document.querySelectorAll('.rv').forEach(el=>{const sib=[...el.parentElement.chi
 /* active nav link */
 const navs=[...document.querySelectorAll('.links a')];
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navs.forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-['services','work','process','journey','contact'].forEach(id=>so.observe($(id)));
+['services','work','process','journey','writing','contact'].forEach(id=>so.observe($(id)));
 
 /* card spotlight + tilt */
 document.querySelectorAll('.card').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;c.style.setProperty('--x',x+'px');c.style.setProperty('--y',y+'px');if(!reduce&&fine)c.style.transform=`perspective(900px) rotateX(${(y/r.height-.5)*-4}deg) rotateY(${(x/r.width-.5)*4}deg) translateY(-4px)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
@@ -390,6 +501,189 @@ const s=(near?1.08:1)+n.f*.12;cx.save();cx.translate(x,y);cx.scale(s,s);cx.begin
 cx.fillStyle=n.t==='h'||lit?(dark?'#0b0b0b':'#b8f5d0'):(dark?'#e8fff1':'#0b0b0b');cx.fillText(n.l,0,1);cx.restore()});
 requestAnimationFrame(draw)};
 requestAnimationFrame(draw);
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- writing ---------- */
+const posts=[
+['blog/ai-agent-governance.html','AI engineering · 8 min read','Governing a team of AI coding agents','What I learned orchestrating Claude, Codex and Cline across 15+ microservices: deterministic routing, risk gates, runtime hooks and shared memory.'],
+['blog/mcp-in-practice.html','MCP · 7 min read','MCP servers in practice','How to give AI agents real access to GitLab, Sentry, Kubernetes and more without handing them the keys to production.']
+];
+$('posts').innerHTML=posts.map(([h,k,t,p])=>`<a class="post rv" href="${h}"><small>${k}</small><h3>${t}</h3><p>${p}</p><b>Read article →</b></a>`).join('');
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('#writing .rv').forEach(el=>io2.observe(el));
+
+/* ---------- case studies ---------- */
+const CS={
+agents:{k:'PosiWise · AI engineering',t:'Multi-agent AI governance framework',s:'How three LLM coding agents work safely across 15+ microservices: every request is routed, risk-checked, guarded and delivered as a reviewable merge request.',
+n:{ticket:['Ticket / prompt',95,60],router:['Skill router',300,60,'h'],risk:['Risk classifier',505,60],claude:['Claude',120,190,'a'],codex:['Codex',300,190,'a'],cline:['Cline',480,190,'a'],hooks:['Runtime hooks',300,290,'h'],mcp:['13 MCP servers',130,375],mr:['Merge request',470,375]},
+e:[['ticket','router'],['router','risk'],['risk','claude'],['risk','codex'],['risk','cline'],['claude','hooks'],['codex','hooks'],['cline','hooks'],['hooks','mcp'],['hooks','mr']],
+st:[['A request comes in','A ticket or prompt arrives. The skill router matches it against 60+ skills by trigger, deterministically, so the same request always takes the same path.',['ticket','router'],['ticket','router']],
+['Risk is classified first','Before any agent acts, the task is classified by risk. Security, payments and data changes get stricter gates and more review.',['router','risk'],['risk']],
+['The right agent picks it up','Claude, Codex or Cline takes the task. They share rules and memory, so any agent can continue the work with the same context.',['risk','codex'],['claude','codex','cline']],
+['Every tool call is guarded','Runtime hooks wrap every Bash and Write call: rebase required, protected branches blocked, credentials detected, file size checked after each write.',['codex','hooks'],['hooks']],
+['Agents act on real systems','Through 13 MCP servers (GitLab, Sentry, Kubernetes, SonarQube, New Relic, AWS, Cloudflare, Playwright) agents read logs, run checks and open changes.',['hooks','mcp'],['mcp']],
+['Delivered as a reviewable MR','Work lands as a merge request that meets 60+ governance rules, including a 200-line limit and 85% coverage, ready for human review.',['hooks','mr'],['mr']]],
+f:[['Deterministic routing','Same input, same skill, same path: predictable AI behaviour across the SDLC.'],['Safety by default','Guards run on every tool call, not just on the happy path.'],['Memory parity','Three agents share context and rules, so work can move between them.']]},
+pay:{k:'PosiWise · Payments',t:'PCI-compliant subscriptions in a multi-tenant SaaS',s:'A Braintree flow where card details go straight from the browser to Braintree. The app servers only ever see a one-time nonce.',
+n:{browser:['Browser',95,200,'a'],server:['App server',300,200,'h'],bt:['Braintree',505,200,'a'],tenant:['Tenant + RBAC',300,360],vault:['Vault + subscription',505,360]},
+e:[['browser','server'],['server','bt'],['browser','bt'],['server','tenant'],['bt','vault']],
+st:[['Checkout starts','The customer opens checkout. The browser asks the app server for a client token for their tenant.',['browser','server'],['browser','server']],
+['Tenant and RBAC check','The server enforces three-layer RBAC and shard-scoped data isolation before anything payment-related happens.',['server','tenant'],['tenant']],
+['Per-tenant client token','The server requests a client token from Braintree, scoped to that tenant.',['server','bt'],['bt']],
+['Card data goes to Braintree only','The card is tokenized in the browser. Card details travel straight to Braintree, which returns a one-time nonce.',['browser','bt'],['browser','bt']],
+['Only the nonce reaches us','The browser sends the nonce, never the card number, to the app server.',['browser','server'],['server']],
+['Vault and subscribe','The server registers the payment method in Braintree\'s vault and starts the subscription. Raw card data never touched our servers.',['bt','vault'],['vault']]],
+f:[['PCI scope kept small','Card data never enters application servers or logs.'],['Tenant-safe by design','Tokens and data are scoped per tenant and checked by RBAC.'],['Ionic + Angular','One flow for web and mobile checkout.']]},
+pkg:{k:'PosiWise · Platform',t:'Shared package ecosystem without version drift',s:'About 30 internal packages power many repos. Propagation contracts make sure a release reaches every consumer automatically.',
+n:{lib:['Shared package',300,55,'h'],rel:['Versioned release',300,145],con:['Propagation contract',300,240,'h'],npm:['Angular apps · npm',110,370,'a'],rb:['Rails · submodules',300,370,'a'],py:['Python · wheels',490,370,'a']},
+e:[['lib','rel'],['rel','con'],['con','npm'],['con','rb'],['con','py']],
+st:[['A shared package changes','A fix or feature lands in one of about 30 internal packages: Angular components, utilities or service clients.',['lib','rel'],['lib']],
+['It ships as a version','The package is released with a new version to a private registry, so consumers can pin and trust it.',['lib','rel'],['rel']],
+['The contract finds consumers','A propagation contract knows every repo that depends on the package, across npm, Ruby and Python.',['rel','con'],['con']],
+['npm consumers get bumped','Angular apps receive an automated dependency bump.',['con','npm'],['npm']],
+['Ruby submodules follow','Rails services get the matching submodule update.',['con','rb'],['rb']],
+['Python wheels follow','Python services get the new wheel. No repo is left on an old version.',['con','py'],['py']]],
+f:[['~30 packages','Versioned and published to private registries.'],['Three ecosystems','npm, Ruby submodules and Python wheels.'],['Zero drift','Every consumer moves together.']]}
+};
+const cs=$('cs'),svg=$('csD');let cur=null,si=0,timer=null,playing=true,raf=0,lastFocus=null;
+const pillW=l=>Math.max(96,l.length*8.6+32);
+const theme=()=>{const th=document.documentElement.dataset.theme;return th==='dark'||(th!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)};
+function drawCase(){const c=CS[cur],dk=theme(),ink=dk?'#b8f5d0':'#0b0b0b',paper=dk?'#0b0b0b':'#ffffff';
+svg.setAttribute('viewBox','-30 -15 660 460');
+const [,,path,hi]=c.st[si];
+let h='';
+for(const [a,b] of c.e){const A=c.n[a],B=c.n[b];const on=(path[0]===a&&path[1]===b)||(path[0]===b&&path[1]===a);
+h+=`<line x1="${A[1]}" y1="${A[2]}" x2="${B[1]}" y2="${B[2]}" stroke="${on?'#2bb673':ink}" stroke-opacity="${on?1:.25}" stroke-width="${on?4:1.5}" ${on?'':'stroke-dasharray="5 6"'}/>`}
+for(const id in c.n){const [l,x,y,k]=c.n[id],w=pillW(l),on=hi.includes(id),hh=k==='h'?44:38;
+const fill=on?'#2bb673':k==='h'?ink:paper,tc=on?'#0b0b0b':k==='h'?(dk?'#0b0b0b':'#b8f5d0'):ink;
+h+=`<g class="nd" style="transform-origin:${x}px ${y}px;transform:scale(${on?1.08:1});transition:transform .4s"><rect x="${x-w/2}" y="${y-hh/2}" width="${w}" height="${hh}" rx="${hh/2}" fill="${fill}" stroke="${ink}" stroke-width="${on?0:1.5}"/>${on?`<rect x="${x-w/2-6}" y="${y-hh/2-6}" width="${w+12}" height="${hh+12}" rx="${hh/2+6}" fill="none" stroke="#2bb673" stroke-opacity=".45" stroke-width="2"><animate attributeName="stroke-opacity" values=".6;0;.6" dur="1.6s" repeatCount="indefinite"/></rect>`:''}<text x="${x}" y="${y+5}" text-anchor="middle" font-family="Space Grotesk,Inter,sans-serif" font-size="${k==='h'?17:15}" font-weight="${k==='h'||on?700:500}" fill="${tc}">${esc(l)}</text></g>`}
+const A=c.n[path[0]],B=c.n[path[1]];
+h+=`<circle id="pkt" r="8" fill="#2bb673" cx="${A[1]}" cy="${A[2]}"/><circle id="pkt2" r="4" fill="${dk?'#0b0b0b':'#fff'}" cx="${A[1]}" cy="${A[2]}"/>`;
+svg.innerHTML=h;
+cancelAnimationFrame(raf);const p1=svg.querySelector('#pkt'),p2=svg.querySelector('#pkt2'),t0=performance.now();
+const mv=t=>{let k=((t-t0)/1300)%1;if(reduce)k=1;const e=k<.5?2*k*k:1-(-2*k+2)**2/2,x=A[1]+(B[1]-A[1])*e,y=A[2]+(B[2]-A[2])*e;p1.setAttribute('cx',x);p1.setAttribute('cy',y);p2.setAttribute('cx',x);p2.setAttribute('cy',y);if(!reduce)raf=requestAnimationFrame(mv)};raf=requestAnimationFrame(mv);
+$('csN').textContent=`Step ${si+1} of ${c.st.length}`;$('csH').textContent=c.st[si][0];$('csP').textContent=c.st[si][1];
+$('csB').style.width=((si+1)/c.st.length*100)+'%';
+[...$('csL').children].forEach((li,i)=>li.classList.toggle('on',i===si))}
+function go(i){const n=CS[cur].st.length;si=(i+n)%n;drawCase();restart()}
+function restart(){clearInterval(timer);if(playing&&!reduce)timer=setInterval(()=>go(si+1),4200)}
+function openCase(id,push=true){if(!CS[id])return;cur=id;si=0;const c=CS[id];lastFocus=document.activeElement;
+$('csK').textContent=c.k;$('csT').textContent=c.t;$('csS').textContent=c.s;
+$('csL').innerHTML=c.st.map((s,i)=>`<li data-i="${i}">${esc(s[0])}</li>`).join('');
+$('csF').innerHTML=c.f.map(([h,p])=>`<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+cs.classList.add('open');requestAnimationFrame(()=>cs.classList.add('show'));cs.scrollTop=0;document.body.style.overflow='hidden';
+playing=!reduce;$('csPlay').textContent=playing?'Pause':'Play';drawCase();restart();$('csX').focus();
+if(push&&location.hash!=='#case-'+id)history.pushState(null,'','#case-'+id)}
+function closeCase(push=true){if(!cs.classList.contains('open'))return;clearInterval(timer);cancelAnimationFrame(raf);cs.classList.remove('show');setTimeout(()=>cs.classList.remove('open'),300);document.body.style.overflow='';
+if(push&&location.hash.startsWith('#case-'))history.pushState(null,'','#work');lastFocus?.focus?.()}
+$('csL').addEventListener('click',e=>{const li=e.target.closest('li');if(li)go(+li.dataset.i)});
+$('csPrev').addEventListener('click',()=>go(si-1));$('csNext').addEventListener('click',()=>go(si+1));
+$('csPlay').addEventListener('click',()=>{playing=!playing;$('csPlay').textContent=playing?'Pause':'Play';restart()});
+$('csX').addEventListener('click',()=>closeCase());$('csX1').addEventListener('click',e=>{e.preventDefault();closeCase()});
+$('csGo').addEventListener('click',()=>closeCase(false));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-case]');if(b){e.preventDefault();openCase(b.dataset.case)}});
+const route=()=>{const m=location.hash.match(/^#case-(\w+)$/);if(m)openCase(m[1],false);else closeCase(false)};
+addEventListener('hashchange',route);addEventListener('popstate',route);route();
+
+/* ---------- ask me anything ---------- */
+const KB=[
+[/\b(hi|hello|hey|salam|assalam)\b/,'Hi! I\'m Usama\'s quick-answer assistant. Ask me about his skills, rates, availability or past work.'],
+[/rate|price|pricing|cost|hour|charge|budget|fee|expensive|cheap/,'Usama charges <b>$20–35 per hour</b>, depending on the complexity, stack and timeline. You get a clear estimate before any work starts. <a href="#rates">See rates</a>'],
+[/avail|start|when can|free|capacity|busy/,'Yes, he\'s available for freelance projects and open to remote roles. Tell him about your project in the <a href="#contact">form</a> and he\'ll reply with next steps.'],
+[/time ?zone|timezone|hours|overlap|where.*(live|based)|location|pakistan|lahore/,'He\'s based in Lahore, Pakistan (UTC+5) and works remotely. Overlap hours are agreed per project.'],
+[/\bai\b|agent|llm|mcp|claude|codex|cline|gpt|openai|automation|automate/,'AI is his specialty: he architected a framework orchestrating Claude, Codex and Cline across 15+ microservices, built 60+ AI skills and integrated 13 MCP servers. <a href="#case-agents" data-case="agents">See the animated case study</a>'],
+[/payment|braintree|stripe|subscription|billing|pci|checkout/,'He built a PCI-compliant Braintree subscription flow in a multi-tenant SaaS where card data never touches the app servers. <a href="#case-pay" data-case="pay">See how it works</a>'],
+[/mobile|react native|ios|android|ionic|\bapp\b|apps/,'He builds cross-platform mobile apps with React Native and Ionic: redesigns, design systems with Storybook, Firebase and 90% test coverage at Boon.'],
+[/angular|react|next|vue|frontend|front-end|ui\b|typescript/,'Frontend is his core: Angular, React, Next.js and Vue with TypeScript, reusable component libraries and about 30 internal packages.'],
+[/node|nest|express|rails|ruby|django|python|backend|back-end|api|graphql|mongo|database/,'On the backend he works with Node.js, NestJS, Express, Ruby on Rails and Django, plus GraphQL, REST and MongoDB.'],
+[/aws|gcp|cloud|docker|kubernetes|k8s|devops|ci\/?cd|deploy|jenkins/,'He handles cloud and DevOps too: AWS (EC2, S3, Lambda, Beanstalk), GCP, Docker, Kubernetes, Jenkins and CI/CD pipelines.'],
+[/experience|years|background|cv|resume|career|worked|companies/,'6+ years: PosiWise (Senior Full Stack & AI Engineer, 2024–now), Devsinc (Senior Software Engineer, 2020–24), plus HoneyBrick, Boon and Use Motionn. <a href="#journey">See the timeline</a>'],
+[/hire|full ?time|part ?time|contract|job|role|position|employ/,'He\'s open to remote full-time, contract and freelance work. The quickest way to start is the <a href="#contact">project form</a> or email.'],
+[/contact|email|mail|whatsapp|phone|call|reach|talk|meet/,'Email <b>usamaijazksr@gmail.com</b> or WhatsApp <b>+92 323 4801669</b>. You can also use the <a href="#contact">form</a>.'],
+[/degree|education|university|study|studied/,'He has a BSc in Computer Science from The University of Lahore (2016–2020).'],
+[/test|quality|coverage|review|clean/,'Quality is built in: typed code, high test coverage (85% standard, 90% at Boon), code review and static analysis.'],
+[/blog|article|write|writing/,'He writes about AI agents in production. <a href="#writing">Read the articles</a>']
+];
+const QS=['What are your rates?','Are you available?','What AI work have you done?','Can you build a mobile app?','How do I contact you?'];
+const am=$('askM'),askEl=$('ask');let greeted=false;
+const add=(h,who)=>{const d=document.createElement('div');d.className='m '+who;d.innerHTML=h;am.appendChild(d);am.scrollTop=am.scrollHeight;return d};
+const answer=q=>{const s=q.toLowerCase();for(const [re,a] of KB)if(re.test(s))return a;return 'Good question! I don\'t have a pre-written answer for that one. Message Usama directly at <b>usamaijazksr@gmail.com</b> or use the <a href="#contact">contact form</a>.'};
+const ask=q=>{q=q.trim();if(!q)return;const u=add('','u');u.textContent=q;const t=add('<span class="typing"><i></i><i></i><i></i></span>','b');setTimeout(()=>{t.innerHTML=answer(q);am.scrollTop=am.scrollHeight},reduce?0:650)};
+const openAsk=o=>{askEl.classList.toggle('open',o);$('askB').setAttribute('aria-expanded',o);if(o){if(!greeted){greeted=true;add('Hi! Ask me anything about Usama\'s work, skills, rates or availability.','b')}setTimeout(()=>$('askI').focus(),50)}};
+$('askQ').innerHTML=QS.map(q=>`<button type="button">${q}</button>`).join('');
+$('askQ').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
+$('askB').addEventListener('click',()=>openAsk(!askEl.classList.contains('open')));$('askX').addEventListener('click',()=>openAsk(false));
+$('askF').addEventListener('submit',e=>{e.preventDefault();ask($('askI').value);$('askI').value=''});
+am.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href')?.startsWith('#')&&!a.dataset.case)openAsk(false)});
+
+/* ---------- terminal ---------- */
+const term=$('term'),tO=$('tO'),tI=$('tI');const hist=[];let hi2=0,booted=false;
+const out=h=>{const d=document.createElement('div');d.innerHTML=h;tO.appendChild(d);tO.scrollTop=tO.scrollHeight};
+const C={
+help:()=>`<span class="y">Available commands</span>
+  <span class="g">about</span>        who I am
+  <span class="g">skills</span>       tech stack
+  <span class="g">experience</span>   career timeline
+  <span class="g">projects</span>     case studies (open with <span class="g">open agents|pay|pkg</span>)
+  <span class="g">rates</span>        hourly rate
+  <span class="g">contact</span>      how to reach me
+  <span class="g">hire</span>         jump to the project form
+  <span class="g">blog</span>         articles
+  <span class="g">clear</span>        clear screen
+  <span class="g">exit</span>         close terminal`,
+about:()=>`Usama Ijaz · Senior Full Stack &amp; AI Engineer · Lahore, Pakistan (UTC+5)
+6+ years shipping SaaS, web and mobile. I build multi-agent AI tooling and the
+Angular, React and Node platforms it runs on.`,
+whoami:()=>'guest — but you could be my next client. Try <span class="g">hire</span>',
+skills:()=>`<span class="y">frontend</span>  Angular · React · Next.js · React Native · Vue · TypeScript · Tailwind
+<span class="y">backend</span>   Node.js · NestJS · Express · Rails · Django · GraphQL · MongoDB
+<span class="y">cloud</span>     AWS · GCP · Docker · Kubernetes · Jenkins · CI/CD
+<span class="y">ai</span>        Claude · Codex · Cline · MCP servers · multi-agent orchestration`,
+experience:()=>`2024–now   PosiWise      Senior Full Stack &amp; AI Engineer
+2020–2024  Devsinc       Senior Software Engineer
+2022       HoneyBrick    Frontend JavaScript Developer
+2021–2022  Boon          Frontend Developer
+2020–2021  Use Motionn   Full-Stack Developer`,
+projects:()=>`<span class="g">agents</span>  Multi-agent AI governance framework  (60+ skills, 13 MCP servers)
+<span class="g">pay</span>     PCI-compliant Braintree subscriptions
+<span class="g">pkg</span>     Shared package ecosystem (~30 packages)
+Type <span class="g">open agents</span> to watch one animate.`,
+rates:()=>'<span class="y">$20–35 / hour</span> depending on complexity, stack and timeline. Estimate before any work starts.',
+contact:()=>`email     usamaijazksr@gmail.com
+whatsapp  +92 323 4801669
+linkedin  <a href="https://www.linkedin.com/in/usama-ijaz-3001ab135/" target="_blank" rel="noopener">in/usama-ijaz-3001ab135</a>
+github    <a href="https://github.com/usama11221" target="_blank" rel="noopener">github.com/usama11221</a>`,
+social:()=>C.contact(),
+blog:()=>posts.map(p=>`<a href="${p[0]}">${p[2]}</a>`).join('\n'),
+ls:()=>'about.txt  skills.json  experience.log  projects/  rates.md  contact.vcf  blog/',
+date:()=>new Date().toString(),
+sudo:a=>a.join(' ').includes('hire')?'<span class="y">Permission granted.</span> Opening the project form…'+(setTimeout(()=>{closeTerm();location.hash='#contact'},700),''):'Nice try. Only <span class="g">sudo hire usama</span> works here.',
+hire:()=>{setTimeout(()=>{closeTerm();location.hash='#contact'},500);return 'Opening the project form…'},
+open:a=>{const id=a[0];if(!CS[id])return 'Usage: open agents | pay | pkg';setTimeout(()=>{closeTerm();openCase(id)},400);return `Opening ${CS[id].t}…`},
+echo:a=>esc(a.join(' ')),
+clear:()=>{tO.innerHTML='';return null},
+exit:()=>{closeTerm();return null}
+};
+C.exp=C.experience;C.cat=a=>({'about.txt':C.about,'skills.json':C.skills,'experience.log':C.experience,'rates.md':C.rates,'contact.vcf':C.contact}[a[0]]||(()=>`cat: ${esc(a[0]||'')}: No such file`))();
+const run=line=>{const [cmd,...args]=line.trim().split(/\s+/);out(`<span class="d">➜ ~</span> ${esc(line)}`);if(!cmd)return;const f=C[cmd.toLowerCase()];const r=f?f(args):`command not found: ${esc(cmd)} — type <span class="g">help</span>`;if(r!==null&&r!==undefined)out(r)};
+const openTerm=()=>{term.classList.add('open');document.body.style.overflow='hidden';if(!booted){booted=true;out(`<span class="y">usama-os v6.0</span> <span class="d">· 6+ years uptime · all systems green</span>\nWelcome. Type <span class="g">help</span> to see what you can do.\n`)}setTimeout(()=>tI.focus(),30)};
+function closeTerm(){term.classList.remove('open');document.body.style.overflow=cs.classList.contains('open')?'hidden':''}
+$('tF').addEventListener('submit',e=>{e.preventDefault();const v=tI.value;if(v.trim()){hist.push(v);hi2=hist.length}run(v);tI.value=''});
+tI.addEventListener('keydown',e=>{if(e.key==='ArrowUp'&&hist.length){hi2=Math.max(0,hi2-1);tI.value=hist[hi2];e.preventDefault()}else if(e.key==='ArrowDown'){hi2=Math.min(hist.length,hi2+1);tI.value=hist[hi2]||''}else if(e.key==='Tab'){e.preventDefault();const m=Object.keys(C).find(k=>k.startsWith(tI.value));if(m)tI.value=m}});
+$('tX').addEventListener('click',closeTerm);$('tHint').addEventListener('click',openTerm);
+term.addEventListener('click',e=>{if(e.target===term)closeTerm()});
+
+/* ---------- keys ---------- */
+addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA|SELECT/.test(e.target.tagName);
+if(e.key==='Escape'){if(term.classList.contains('open'))closeTerm();else if(cs.classList.contains('open'))closeCase();else if(askEl.classList.contains('open'))openAsk(false);return}
+if(!typing&&(e.key==='`'||e.key==='~')){e.preventDefault();term.classList.contains('open')?closeTerm():openTerm()}
+if(cs.classList.contains('open')&&!typing){if(e.key==='ArrowRight')go(si+1);if(e.key==='ArrowLeft')go(si-1)}});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
