@@ -10,7 +10,11 @@
 <meta property="og:url" content="https://usama11221.github.io/">
 <meta property="og:title" content="Usama Ijaz — Full Stack & AI Engineer">
 <meta property="og:description" content="I build AI agent systems, multi-tenant SaaS and mobile apps. 6+ years, Angular · React · Node · MCP. Available for projects.">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://usama11221.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://usama11221.github.io/og.png">
 <link rel="canonical" href="https://usama11221.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23b8f5d0'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%230b0b0b'%3EUI%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Usama Ijaz","jobTitle":"Senior Full Stack & AI Engineer","url":"https://usama11221.github.io/","email":"mailto:usamaijazksr@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Lahore","addressCountry":"PK"},"sameAs":["https://www.linkedin.com/in/usama-ijaz-3001ab135/","https://github.com/usama11221"],"knowsAbout":["Angular","React","Next.js","Node.js","NestJS","React Native","AI agents","MCP","AWS","Kubernetes"]}</script>
@@ -59,7 +63,11 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:calc(100svh - 64px)}
 .hl{display:flex;flex-direction:column;justify-content:center;padding:56px clamp(16px,4vw,56px) 56px max(clamp(16px,4vw,40px),calc((100vw - 1240px)/2 + 40px))}
-.tag{display:inline-flex;align-items:center;gap:10px;font-weight:500;color:var(--mute);margin-bottom:22px}
+.tag{display:inline-flex;align-items:center;gap:14px;font-weight:500;color:var(--mute);margin-bottom:22px}
+.me{position:relative;flex:none;width:64px;height:64px;border-radius:50%;padding:3px;background:conic-gradient(#2bb673,#b8f5d0,#2bb673);animation:spin 6s linear infinite}
+.me img,.me b{width:100%;height:100%;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--bg);border:3px solid var(--bg);font:700 20px "Space Grotesk",sans-serif;color:var(--ink);animation:spin 6s linear infinite reverse}
+.me .dot{position:absolute;right:2px;bottom:2px;border:2px solid var(--bg);width:14px;height:14px;animation:ping 2s infinite,spin 6s linear infinite reverse}
+@keyframes spin{to{rotate:360deg}}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--go);flex:none;animation:ping 2s infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 #2bb67388}70%,100%{box-shadow:0 0 0 12px #2bb67300}}
 .hero h1{font-size:clamp(44px,7vw,88px)}
@@ -77,7 +85,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 </style>
 <section class="hero" id="top">
 <div class="hl">
-<div class="tag"><span class="dot"></span>Available for projects &amp; remote roles · Lahore, Pakistan</div>
+<div class="tag"><span class="me"><img src="https://github.com/usama11221.png?size=200" alt="Usama Ijaz" width="58" height="58" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'UI'}))"><span class="dot"></span></span><span>Available for projects &amp; remote roles<br>Lahore, Pakistan · open to remote work</span></div>
 <h1><span class="w"><span>Usama</span></span> <span class="w"><span style="animation-delay:1.52s">Ijaz</span></span></h1>
 <div class="role">I build <span id="scr">AI agent systems</span></div>
 <p class="lede">Senior Full Stack &amp; AI Engineer with 6+ years shipping SaaS, web and mobile products. I take ideas from first sketch to production, and I build the AI agents that make your team faster without making your code riskier.</p>
